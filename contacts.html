@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Контакты — Кофейня «Аврора»</title>
@@ -14,6 +17,12 @@
             --gray: #6b5b4f;
         }
 
+
+        h1, h2, h3, .logo-text strong, .logo strong {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
         * {
             margin: 0;
             padding: 0;
@@ -21,7 +30,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
             background-color: var(--light);
             color: var(--dark);
             line-height: 1.6;
@@ -346,6 +356,7 @@
                 <a href="index.html#addresses">Адреса</a>
                 <a href="index.html#delivery">Доставка</a>
                 <a href="index.html#careers">Работа в Авроре</a>
+                <a href="order.html">Заказ</a>
                 <a href="contacts.html" class="active">Контакты</a>
             </nav>
         </div>
