@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейня «Аврора»</title>
+    <style>
+        :root {
+            --primary: #4a2c0a;
+            --accent: #c17f3a;
+            --light: #f8f1e9;
+            --dark: #2c1810;
+            --white: #ffffff;
+            --gray: #6b5b4f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--primary);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.15);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            font-size: 1.45rem;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            color: white;
+            padding: 100px 24px;
+            text-align: center;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #3d2208 0%, #6b3a1a 50%, #c17f3a 100%);
+        }
+
+        .hero img.hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero img.hero-bg[data-failed="1"] {
+            display: none;
+        }
+
+        .coffee-card {
+            background: linear-gradient(145deg, #6b3a1a, #3d2208);
+        }
+
+        .coffee-card img.bg[data-failed="1"] {
+            display: none;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(44,24,16,0.82), rgba(44,24,16,0.45) 55%, rgba(44,24,16,0.25));
+            z-index: -1;
+        }
+
+        .hero > * {
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto 30px;
+            font-size: 1.15rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 70px 24px;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        /* About */
+        .about-card {
+            background: white;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Coffee types */
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .coffee-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .coffee-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .coffee-card {
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+            border: none;
+            text-align: left;
+            width: 100%;
+            color: inherit;
+            font: inherit;
+        }
+
+        .coffee-card img.bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .coffee-card .shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(44,24,16,0.9), rgba(44,24,16,0.35) 50%, rgba(44,24,16,0.1));
+        }
+
+        .coffee-content {
+            position: relative;
+            padding: 22px;
+            color: #fff;
+        }
+
+        .coffee-content h3 {
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .coffee-content p {
+            color: rgba(255,250,244,0.9);
+            font-size: 0.95rem;
+        }
+
+        .price {
+            display: inline-block;
+            margin-top: 12px;
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.15rem;
+        }
+
+        .composition-hint {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #f8f1e9;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(44,24,16,0.55);
+            z-index: 2000;
+            place-items: center;
+            padding: 16px;
+        }
+        .modal-overlay.open { display: grid; }
+        .modal {
+            background: #fffaf4;
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .modal h3 { color: var(--primary); font-size: 1.6rem; }
+        .modal .meta { color: var(--gray); margin: 6px 0 16px; font-size: 0.95rem; }
+        .modal ul { list-style: none; }
+        .modal li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e8ddd0;
+            font-size: 0.95rem;
+        }
+        .modal li span:last-child { color: var(--accent); font-weight: 600; white-space: nowrap; }
+        .modal .method { margin-top: 14px; color: var(--gray); font-size: 0.9rem; }
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+
+        /* Addresses */
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .address-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--accent);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .address-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .address-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .address-card p {
+            color: var(--gray);
+            margin-bottom: 6px;
+        }
+
+        .hours {
+            margin-top: 14px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Delivery */
+        .delivery-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+        }
+
+        .delivery-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .feature h4 {
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        /* Careers */
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 14px;
+            padding: 26px 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .job-info h3 {
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .job-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 24px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 4px;
+                margin-top: 12px;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .job-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a href="#home" class="logo">
+                <div class="logo-icon">☕</div>
+                <div class="logo-text">
+                    <strong>Аврора</strong>
+                    <span>КОФЕЙНЯ</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav id="mainNav">
+                <a href="#home" class="active">Главная</a>
+                <a href="#coffee">Меню</a>
+                <a href="#addresses">Адреса</a>
+                <a href="#delivery">Доставка</a>
+                <a href="#careers">Работа в Авроре</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <img class="hero-bg" src="coffee-poster.jpg" alt="Чашка кофе с паром" onerror="this.dataset.failed='1'">
+        <h1>Добро пожаловать в «Аврору»</h1>
+        <p>
+            Мы готовим кофе с душой. Только свежая обжарка, отборные зёрна 
+            и бариста, которые знают своё дело. Заходите за чашечкой тепла 
+            и хорошего настроения — мы всегда рады вас видеть.
+        </p>
+        <a href="#coffee" class="btn">Смотреть меню</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section>
+        <div class="about-card">
+            <h2>Немного о нас</h2>
+            <p style="margin-top: 16px; color: var(--gray);">
+                Кофейня «Аврора» открылась в 2019 году. С тех пор мы каждый день 
+                обжариваем зёрна сами, экспериментируем с вкусами и создаём 
+                атмосферу, в которую хочется возвращаться. У нас можно 
+                поработать с ноутбуком, встретиться с друзьями или просто 
+                насладиться тишиной и ароматом свежесваренного кофе.
+            </p>
+        </div>
+    </section>
+
+<!-- MENU -->
+    <section id="coffee">
+        <h2>Меню</h2>
+        <p class="section-subtitle">Нажмите на позицию — покажем состав</p>
+
+        <div class="coffee-grid">
+            <button type="button" class="coffee-card" data-item="espresso">
+                <img class="bg" onerror="this.dataset.failed='1'" src="drink-espresso.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Эспрессо</h3>
+                    <p>Насыщенный и крепкий. Двойная порция по запросу.</p>
+                    <span class="price">180 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+            <button type="button" class="coffee-card" data-item="cappuccino">
+                <img class="bg" onerror="this.dataset.failed='1'" src="drink-cappuccino.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Капучино</h3>
+                    <p>Нежная молочная пенка и яркий вкус эспрессо.</p>
+                    <span class="price">280 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+            <button type="button" class="coffee-card" data-item="flatwhite">
+                <img class="bg" onerror="this.dataset.failed='1'" src="drink-flatwhite.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Флэт Уайт</h3>
+                    <p>Больше кофе, меньше молока. Бархатистая текстура.</p>
+                    <span class="price">300 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+            <button type="button" class="coffee-card" data-item="raf">
+                <img class="bg" onerror="this.dataset.failed='1'" src="drink-raf.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Раф с лавандой</h3>
+                    <p>Фирменный раф с лавандой и ванилью.</p>
+                    <span class="price">340 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+            <button type="button" class="coffee-card" data-item="americano">
+                <img class="bg" onerror="this.dataset.failed='1'" src="drink-americano.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Американо</h3>
+                    <p>Эспрессо и горячая вода. Чистый вкус.</p>
+                    <span class="price">220 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+            <button type="button" class="coffee-card" data-item="iced">
+                <img class="bg" onerror="this.dataset.failed='1'" src="drink-iced.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Айс-латте</h3>
+                    <p>Холодный латте на обычном или растительном молоке.</p>
+                    <span class="price">320 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+        </div>
+
+        <h2 style="margin-top: 56px;">Десерты</h2>
+        <p class="section-subtitle">Свежая выпечка к кофе</p>
+        <div class="coffee-grid">
+            <button type="button" class="coffee-card" data-item="croissant">
+                <img class="bg" onerror="this.dataset.failed='1'" src="dessert-croissant.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Круассан</h3>
+                    <p>Слоёный, на сливочном масле. Печём утром.</p>
+                    <span class="price">220 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+            <button type="button" class="coffee-card" data-item="cheesecake">
+                <img class="bg" onerror="this.dataset.failed='1'" src="dessert-cheesecake.jpg" alt="">
+                <span class="shade"></span>
+                <div class="coffee-content">
+                    <h3>Чизкейк</h3>
+                    <p>Нью-Йорк, с ягодным соусом.</p>
+                    <span class="price">390 ₽</span>
+                    <div class="composition-hint">Состав</div>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="itemModal" onclick="if(event.target===this)closeModal()">
+        <div class="modal" role="dialog" aria-modal="true">
+            <button type="button" class="modal-close" onclick="closeModal()" aria-label="Закрыть">×</button>
+            <h3 id="modalTitle"></h3>
+            <p class="meta" id="modalMeta"></p>
+            <ul id="modalList"></ul>
+            <p class="method" id="modalMethod"></p>
+        </div>
+    </div>
+
+    <!-- ADDRESSES -->
+    <section id="addresses">
+        <h2>Адреса кофеен</h2>
+        <p class="section-subtitle">Мы рядом — заходите в любую из наших точек</p>
+
+        <div class="address-grid">
+            <a href="https://www.google.com/maps/search/?api=1&query=ул.+Тверская,+15,+Москва" target="_blank" rel="noopener" class="address-card" style="text-decoration: none; color: inherit; display: block;">
+                <h3>📍 Центр</h3>
+                <p>ул. Тверская, 15</p>
+                <p>Москва, 125009</p>
+                <p class="hours">Пн–Вс: 08:00 – 22:00</p>
+                <p style="margin-top: 8px; font-size: 0.9rem;">+7 (495) 123-45-67</p>
+                <p style="margin-top: 12px; font-size: 0.85rem; color: var(--accent); font-weight: 600;">Открыть в Google Картах →</p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Большой+Патриарший+переулок,+8,+Москва" target="_blank" rel="noopener" class="address-card" style="text-decoration: none; color: inherit; display: block;">
+                <h3>📍 Патриаршие</h3>
+                <p>Большой Патриарший пер., 8</p>
+                <p>Москва, 123001</p>
+                <p class="hours">Пн–Вс: 09:00 – 23:00</p>
+                <p style="margin-top: 8px; font-size: 0.9rem;">+7 (495) 234-56-78</p>
+                <p style="margin-top: 12px; font-size: 0.85rem; color: var(--accent); font-weight: 600;">Открыть в Google Картах →</p>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Ленинградский+проспект,+75,+Москва" target="_blank" rel="noopener" class="address-card" style="text-decoration: none; color: inherit; display: block;">
+                <h3>📍 Сокол</h3>
+                <p>Ленинградский пр-т, 75</p>
+                <p>Москва, 125315</p>
+                <p class="hours">Пн–Вс: 08:00 – 21:00</p>
+                <p style="margin-top: 8px; font-size: 0.9rem;">+7 (495) 345-67-89</p>
+                <p style="margin-top: 12px; font-size: 0.85rem; color: var(--accent); font-weight: 600;">Открыть в Google Картах →</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- DELIVERY -->
+    <section id="delivery">
+        <h2>Доставка</h2>
+        <p class="section-subtitle">Привезём свежий кофе прямо к вам</p>
+
+        <div class="delivery-box">
+            <p style="text-align: center; max-width: 600px; margin: 0 auto; color: var(--gray);">
+                Заказывайте через наш сайт, приложение или по телефону. 
+                Мы доставляем горячий кофе и десерты в течение 30–50 минут 
+                в пределах МКАД. Минимальная сумма заказа — 500 ₽.
+            </p>
+
+            <div class="delivery-features">
+                <div class="feature">
+                    <div class="feature-icon">🚀</div>
+                    <h4>Быстро</h4>
+                    <p>Среднее время доставки — 40 минут</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🌡️</div>
+                    <h4>Горячим</h4>
+                    <p>Специальная упаковка сохраняет температуру</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💳</div>
+                    <h4>Удобно</h4>
+                    <p>Оплата картой, наличными или онлайн</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎁</div>
+                    <h4>Бонусы</h4>
+                    <p>Каждый 7-й кофе — в подарок постоянным гостям</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 36px;">
+                <a href="tel:+74951234567" class="btn">Заказать по телефону</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREERS -->
+    <section id="careers">
+        <h2>Работа в Авроре</h2>
+        <p class="section-subtitle">Присоединяйтесь к нашей команде</p>
+
+        <div class="job-list">
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Бариста</h3>
+                    <p>Готовить отличный кофе, общаться с гостями и создавать атмосферу уюта. Опыт приветствуется, но не обязателен — всему научим.</p>
+                    <div class="job-meta">
+                        <span>📍 Все точки</span>
+                        <span>💰 от 65 000 ₽</span>
+                        <span>🕒 Полная занятость</span>
+                    </div>
+                </div>
+                <a href="mailto:hr@aurora-coffee.ru?subject=Вакансия Бариста" class="btn">Откликнуться</a>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Старший бариста / Смена-менеджер</h3>
+                    <p>Контроль качества напитков, обучение новых сотрудников, управление сменой и работа с поставщиками.</p>
+                    <div class="job-meta">
+                        <span>📍 Центр / Патриаршие</span>
+                        <span>💰 от 90 000 ₽</span>
+                        <span>🕒 Полная занятость</span>
+                    </div>
+                </div>
+                <a href="mailto:hr@aurora-coffee.ru?subject=Вакансия Старший бариста" class="btn">Откликнуться</a>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Курьер (на велосипеде / самокате)</h3>
+                    <p>Доставлять заказы по району. Гибкий график, чаевые остаются вам. Нужен свой транспорт или выдадим.</p>
+                    <div class="job-meta">
+                        <span>📍 Все районы</span>
+                        <span>💰 от 50 000 ₽ + чаевые</span>
+                        <span>🕒 Гибкий график</span>
+                    </div>
+                </div>
+                <a href="mailto:hr@aurora-coffee.ru?subject=Вакансия Курьер" class="btn">Откликнуться</a>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Кондитер / Пекарь</h3>
+                    <p>Готовить десерты, круассаны и выпечку для наших гостей. Работа в собственной небольшой пекарне при кофейне.</p>
+                    <div class="job-meta">
+                        <span>📍 Сокол</span>
+                        <span>💰 от 75 000 ₽</span>
+                        <span>🕒 Полная занятость</span>
+                    </div>
+                </div>
+                <a href="mailto:hr@aurora-coffee.ru?subject=Вакансия Кондитер" class="btn">Откликнуться</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div style="font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">☕ Аврора</div>
+        <p>Кофейня с душой с 2019 года</p>
+        <p style="margin-top: 16px; font-size: 0.9rem;">
+            © 2026 Кофейня «Аврора». Все права защищены.
+        </p>
+    </footer>
+
+    <script>
+
+        const ITEMS = {
+            espresso: { title: 'Эспрессо', meta: '36 мл · 180 ₽', method: 'Экстракция 25–30 секунд при 9 бар.', list: [['Эспрессо-смесь собственной обжарки','18 г'],['Вода','36 мл']] },
+            cappuccino: { title: 'Капучино', meta: '180 мл · 280 ₽', method: 'Эспрессо, затем молоко, взбитое до плотной шапки.', list: [['Двойной эспрессо','36 мл'],['Молоко 3,2%','120 мл'],['Молочная пена','до края']] },
+            flatwhite: { title: 'Флэт Уайт', meta: '160 мл · 300 ₽', method: 'Тонкий слой микропены, без высокой шапки.', list: [['Двойной эспрессо','36 мл'],['Молоко, микропена','110 мл']] },
+            raf: { title: 'Раф с лавандой', meta: '250 мл · 340 ₽', method: 'Всё вместе взбивается паром в питчере.', list: [['Эспрессо','36 мл'],['Сливки 11%','150 мл'],['Ванильный сироп','15 мл'],['Настой лаванды','5 мл']] },
+            americano: { title: 'Американо', meta: '180 мл · 220 ₽', method: 'Вода сверху, чтобы сохранить крема.', list: [['Двойной эспрессо','36 мл'],['Горячая вода','140 мл']] },
+            iced: { title: 'Айс-латте', meta: '300 мл · 320 ₽', method: 'Лёд, молоко, эспрессо сверху.', list: [['Двойной эспрессо','36 мл'],['Молоко или овсяное','150 мл'],['Лёд','80 г']] },
+            croissant: { title: 'Круассан', meta: '90 г · 220 ₽', method: 'Слоение и выпечка до золотой корочки.', list: [['Пшеничная мука','50 г'],['Сливочное масло 82%','28 г'],['Молоко','20 мл'],['Сахар и соль','щепотка']] },
+            cheesecake: { title: 'Чизкейк', meta: '140 г · 390 ₽', method: 'Запекаем на водяной бане, соус сверху.', list: [['Сливочный сыр','80 г'],['Сливки 33%','25 мл'],['Сахар','15 г'],['Песочная основа','25 г'],['Ягодный соус','20 г']] }
+        };
+        function openItem(key) {
+            const item = ITEMS[key];
+            if (!item) return;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalMeta').textContent = item.meta;
+            document.getElementById('modalMethod').textContent = item.method;
+            document.getElementById('modalList').innerHTML = item.list.map(([a,b]) => '<li><span>'+a+'</span><span>'+b+'</span></li>').join('');
+            document.getElementById('itemModal').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('itemModal').classList.remove('open');
+        }
+        document.querySelectorAll('.coffee-card[data-item]').forEach(btn => {
+            btn.addEventListener('click', () => openItem(btn.dataset.item));
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('mainNav').classList.toggle('open');
+        }
+
+        // Smooth scroll + active link
+        const links = document.querySelectorAll('nav a');
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Close mobile menu
+                document.getElementById('mainNav').classList.remove('open');
+
+                // Update active class
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Highlight active section on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

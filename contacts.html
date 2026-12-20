@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Кофейня «Аврора»</title>
+    <style>
+        :root {
+            --primary: #4a2c0a;
+            --accent: #c17f3a;
+            --light: #f8f1e9;
+            --dark: #2c1810;
+            --white: #ffffff;
+            --gray: #6b5b4f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--primary);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.15);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            font-size: 1.45rem;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ===== CONTENT ===== */
+        .page-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #3d2208 0%, #6b3a1a 50%, #c17f3a 100%);
+        }
+        .page-hero video,
+        .page-hero .hero-poster {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        .page-hero video[data-failed="1"],
+        .page-hero .hero-poster[data-failed="1"] {
+            display: none;
+        }
+        .page-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(44, 24, 16, 0.5);
+            z-index: -1;
+        }
+
+        .page-hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 24px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .contact-card .icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .contact-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-card p {
+            color: var(--gray);
+            margin-top: 6px;
+        }
+
+        /* Form */
+        .form-box {
+            background: white;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+        }
+
+        .form-box h2 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .form-box > p {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e8ddd0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            background: #fdfaf7;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 24px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 4px;
+                margin-top: 12px;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+            }
+
+            .page-hero h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">☕</div>
+                <div class="logo-text">
+                    <strong>Аврора</strong>
+                    <span>КОФЕЙНЯ</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav id="mainNav">
+                <a href="index.html#home">Главная</a>
+                <a href="index.html#coffee">Меню</a>
+                <a href="index.html#addresses">Адреса</a>
+                <a href="index.html#delivery">Доставка</a>
+                <a href="index.html#careers">Работа в Авроре</a>
+                <a href="contacts.html" class="active">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <div class="page-hero">
+        <img class="hero-poster" src="coffee-poster.jpg" alt="" onerror="this.dataset.failed='1'">
+        <video autoplay muted loop playsinline poster="coffee-poster.jpg" aria-hidden="true"
+            onerror="this.dataset.failed='1'"
+            onloadeddata="this.previousElementSibling.style.display='none'">
+            <source src="coffee-hero.mp4" type="video/mp4">
+        </video>
+        <h1>Контакты</h1>
+        <p>Мы всегда на связи — пишите, звоните или приходите</p>
+    </div>
+
+    <!-- CONTACTS -->
+    <section>
+        <div class="contacts-grid">
+            <div class="contact-card">
+                <div class="icon">📞</div>
+                <h3>Телефон</h3>
+                <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                <p>Ежедневно с 08:00 до 22:00</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">✉️</div>
+                <h3>Email</h3>
+                <a href="mailto:hello@aurora-coffee.ru">hello@aurora-coffee.ru</a>
+                <p>Ответим в течение дня</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">📱</div>
+                <h3>Соцсети</h3>
+                <a href="#" style="display: block; margin-bottom: 4px;">Instagram</a>
+                <a href="#" style="display: block;">Telegram</a>
+                <p>@aurora_coffee</p>
+            </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="form-box">
+            <h2>Напишите нам</h2>
+            <p>Есть вопрос или предложение? Заполните форму — мы свяжемся с вами</p>
+
+            <form onsubmit="event.preventDefault(); alert('Спасибо! Ваше сообщение отправлено. Мы скоро ответим.'); this.reset();">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" required placeholder="Как к вам обращаться?">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email или телефон</label>
+                    <input type="text" id="email" name="email" required placeholder="Как с вами связаться?">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" required placeholder="Напишите ваш вопрос или пожелание..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">Отправить сообщение</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div style="font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">☕ Аврора</div>
+        <p>Кофейня с душой с 2019 года</p>
+        <p style="margin-top: 16px; font-size: 0.9rem;">
+            © 2026 Кофейня «Аврора». Все права защищены.
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('mainNav').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
