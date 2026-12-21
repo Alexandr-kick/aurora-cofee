@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ — Кофейня «Аврора»</title>
+    <style>
+
+        :root {
+            --bg: #f3ebe2;
+            --surface: #fffcf8;
+            --ink: #1f120c;
+            --muted: #6e5a4c;
+            --line: #e5d8cb;
+            --accent: #b5652f;
+            --bark: #3c2416;
+            --foam: #fffaf4;
+            --shadow: 0 18px 50px rgba(31, 18, 12, 0.08);
+            --shadow-sm: 0 8px 24px rgba(31, 18, 12, 0.06);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --font-display: "Fraunces", Georgia, serif;
+            --font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .logo strong {
+            font-family: var(--font-display);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+        }
+
+        header {
+            background: rgba(60, 36, 22, 0.94);
+            color: var(--foam);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #d4894a, #b5652f);
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.12);
+        }
+
+        .logo strong { display: block; font-size: 1.25rem; color: #fffaf4; }
+        .logo span {
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            opacity: 0.75;
+            font-weight: 600;
+            font-family: var(--font-sans);
+        }
+
+        nav a {
+            color: rgba(255,250,244,0.88);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        nav a:hover, nav a.active { background: var(--accent); color: #fff; }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 20px 64px;
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 3vw, 2.4rem);
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+            max-width: 560px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+            border: 1px solid var(--line);
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+
+        .products { display: grid; gap: 12px; }
+
+        .product {
+            display: grid;
+            grid-template-columns: 76px 1fr auto;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .product:hover {
+            border-color: #dcc9b5;
+            box-shadow: 0 4px 14px rgba(31,18,12,0.04);
+        }
+
+        .product img {
+            width: 76px; height: 76px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #6b3a1a, #3d2208);
+        }
+
+        .product h3 {
+            font-size: 1.02rem;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .product .price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty button {
+            width: 36px; height: 36px;
+            border: none;
+            border-radius: 10px;
+            background: var(--bark);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .qty button:hover { background: var(--accent); }
+
+        .qty span {
+            min-width: 24px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 14px 0 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            font: inherit;
+            background: #fff;
+            color: var(--ink);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(181, 101, 47, 0.12);
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .row-2 { grid-template-columns: 1fr; }
+            .product { grid-template-columns: 64px 1fr; }
+            .qty { grid-column: 1 / -1; justify-content: flex-end; }
+        }
+
+        .pay-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .pay-option {
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            padding: 14px 12px;
+            cursor: pointer;
+            background: #fff;
+            font-weight: 600;
+            color: var(--ink);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .pay-option input { width: auto; margin-right: 8px; }
+
+        .pay-option.active {
+            border-color: var(--accent);
+            background: #fff6ec;
+        }
+
+        .pay-fields { margin-top: 12px; }
+        .pay-fields.hidden { display: none; }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.95rem;
+            color: var(--ink);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink);
+            font-family: var(--font-display);
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            margin-top: 18px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 15px 20px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(181, 101, 47, 0.25);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn:hover { background: #8f4a22; transform: translateY(-1px); }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .success {
+            display: none;
+            text-align: center;
+            padding: 56px 20px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-sm);
+        }
+        .success.open { display: block; }
+        .success h2 { color: var(--ink); margin-bottom: 12px; font-size: 2rem; }
+        .form-wrap.hidden { display: none; }
+        .min-order {
+            color: #9a3b2a;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--bark);
+            color: var(--foam);
+            text-align: center;
+            padding: 36px 16px;
+            margin-top: 28px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="index.html">
+                <div class="logo-icon">☕</div>
+                <div>
+                    <strong>Аврора</strong>
+                    <span>КОФЕЙНЯ</span>
+                </div>
+            </a>
+            <nav>
+                <a href="index.html">На главную</a>
+                <a href="order.html" class="active">Заказ</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="form-wrap" id="formWrap">
+            <h1>Собрать заказ</h1>
+            <p class="lead">Выберите напитки и десерты, укажите адрес и способ оплаты. Доставка от 500 ₽.</p>
+
+            <div class="layout">
+                <div>
+                    <div class="card">
+                        <h2>1. Товары</h2>
+                        <div class="products" id="products"></div>
+                    </div>
+
+                    <div class="card">
+                        <h2>2. Адрес доставки</h2>
+                        <label for="street">Улица и дом</label>
+                        <input id="street" name="street" required placeholder="например, ул. Тверская, 15">
+
+                        <div class="row-2">
+                            <div>
+                                <label for="entrance">Подъезд</label>
+                                <input id="entrance" name="entrance" required placeholder="1">
+                            </div>
+                            <div>
+                                <label for="floor">Этаж</label>
+                                <input id="floor" name="floor" required placeholder="5">
+                            </div>
+                        </div>
+
+                        <label for="apartment">Квартира</label>
+                        <input id="apartment" name="apartment" required placeholder="42">
+
+                        <label for="comment">Комментарий курьеру</label>
+                        <textarea id="comment" name="comment" rows="2" placeholder="Домофон, ориентир…"></textarea>
+                    </div>
+
+                    <div class="card">
+                        <h2>3. Контакты</h2>
+                        <label for="phone">Номер телефона</label>
+                        <input id="phone" name="phone" type="tel" required placeholder="+7 (900) 000-00-00">
+                        <label for="name">Имя</label>
+                        <input id="name" name="name" required placeholder="Как к вам обращаться">
+                    </div>
+
+                    <div class="card">
+                        <h2>4. Оплата</h2>
+                        <div class="pay-options">
+                            <label class="pay-option active" id="optCard">
+                                <input type="radio" name="pay" value="card" checked>
+                                Банковская карта
+                            </label>
+                            <label class="pay-option" id="optSbp">
+                                <input type="radio" name="pay" value="sbp">
+                                СБП
+                            </label>
+                        </div>
+
+                        <div class="pay-fields" id="cardFields">
+                            <label for="cardNumber">Номер карты</label>
+                            <input id="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="ACCT-000003" maxlength="19">
+                            <div class="row-2">
+                                <div>
+                                    <label for="cardExp">Срок</label>
+                                    <input id="cardExp" placeholder="ММ/ГГ" maxlength="5" autocomplete="cc-exp">
+                                </div>
+                                <div>
+                                    <label for="cardCvc">CVC</label>
+                                    <input id="cardCvc" inputmode="numeric" placeholder="000" maxlength="4" autocomplete="cc-csc">
+                                </div>
+                            </div>
+                            <p class="hint">Демо-форма: данные никуда не отправляются и не сохраняются на сервере. Для боевой оплаты нужен платёжный сервис (ЮKassa, CloudPayments и т.п.).</p>
+                        </div>
+
+                        <div class="pay-fields hidden" id="sbpFields">
+                            <label for="sbpPhone">Телефон, привязанный к СБП</label>
+                            <input id="sbpPhone" type="tel" placeholder="+7 (900) 000-00-00">
+                            <p class="hint">После подтверждения заказа курьер или менеджер пришлёт ссылку/QR на оплату через СБП.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="position: sticky; top: 84px;">
+                    <h2>Ваш заказ</h2>
+                    <div id="cartLines"></div>
+                    <div class="summary-line"><span>Доставка</span><span id="deliveryPrice">0 ₽</span></div>
+                    <div class="summary-total"><span>Итого</span><span id="totalPrice">0 ₽</span></div>
+                    <p class="min-order" id="minOrderHint">Минимальная сумма заказа — 500 ₽</p>
+                    <button type="button" class="btn" id="submitBtn" disabled>Подтвердить заказ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="success" id="success">
+            <h2>Заказ принят</h2>
+            <p id="successText"></p>
+            <a class="btn" href="index.html" style="max-width: 280px; margin: 24px auto 0;">На главную</a>
+        </div>
+    </div>
+
+    <footer>
+        <div>☕ Аврора</div>
+        <p style="opacity:0.8; margin-top:6px; font-size:0.9rem;">Кофейня с душой с 2019 года</p>
+    </footer>
+
+    <script>
+        const PRODUCTS = [
+            { id: 'espresso', name: 'Эспрессо', price: 180, img: 'drink-espresso.jpg' },
+            { id: 'cappuccino', name: 'Капучино', price: 280, img: 'drink-cappuccino.jpg' },
+            { id: 'flatwhite', name: 'Флэт Уайт', price: 300, img: 'drink-flatwhite.jpg' },
+            { id: 'raf', name: 'Раф с лавандой', price: 340, img: 'drink-raf.jpg' },
+            { id: 'americano', name: 'Американо', price: 220, img: 'drink-americano.jpg' },
+            { id: 'iced', name: 'Айс-латте', price: 320, img: 'drink-iced.jpg' },
+            { id: 'croissant', name: 'Круассан', price: 220, img: 'dessert-croissant.jpg' },
+            { id: 'cheesecake', name: 'Чизкейк', price: 390, img: 'dessert-cheesecake.jpg' },
+        ];
+
+        const cart = Object.fromEntries(PRODUCTS.map(p => [p.id, 0]));
+        const MIN_ORDER = 500;
+        const FREE_DELIVERY_FROM = 1500;
+        const DELIVERY_FEE = 199;
+
+        const productsEl = document.getElementById('products');
+        productsEl.innerHTML = PRODUCTS.map(p => `
+            <div class="product" data-id="${p.id}">
+                <img src="${p.img}" alt="" onerror="this.style.opacity=0.3">
+                <div>
+                    <h3>${p.name}</h3>
+                    <div class="price">${p.price} ₽</div>
+                </div>
+                <div class="qty">
+                    <button type="button" data-act="minus" aria-label="Меньше">−</button>
+                    <span data-qty>0</span>
+                    <button type="button" data-act="plus" aria-label="Больше">+</button>
+                </div>
+            </div>
+        `).join('');
+
+        productsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-act]');
+            if (!btn) return;
+            const row = btn.closest('.product');
+            const id = row.dataset.id;
+            if (btn.dataset.act === 'plus') cart[id] += 1;
+            else cart[id] = Math.max(0, cart[id] - 1);
+            row.querySelector('[data-qty]').textContent = cart[id];
+            renderCart();
+        });
+
+        function formatMoney(n) {
+            return n.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        function getSubtotal() {
+            return PRODUCTS.reduce((sum, p) => sum + p.price * cart[p.id], 0);
+        }
+
+        function renderCart() {
+            const lines = PRODUCTS.filter(p => cart[p.id] > 0);
+            const box = document.getElementById('cartLines');
+            if (!lines.length) {
+                box.innerHTML = '<p class="hint">Пока ничего не выбрано</p>';
+            } else {
+                box.innerHTML = lines.map(p => `
+                    <div class="summary-line">
+                        <span>${p.name} × ${cart[p.id]}</span>
+                        <span>${formatMoney(p.price * cart[p.id])}</span>
+                    </div>
+                `).join('');
+            }
+            const subtotal = getSubtotal();
+            const delivery = subtotal === 0 ? 0 : (subtotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE);
+            document.getElementById('deliveryPrice').textContent = subtotal === 0 ? '—' : (delivery === 0 ? 'Бесплатно' : formatMoney(delivery));
+            document.getElementById('totalPrice').textContent = formatMoney(subtotal + delivery);
+            const ok = subtotal >= MIN_ORDER;
+            document.getElementById('submitBtn').disabled = !ok;
+            document.getElementById('minOrderHint').style.display = ok ? 'none' : 'block';
+        }
+
+        // Payment method toggle
+        const optCard = document.getElementById('optCard');
+        const optSbp = document.getElementById('optSbp');
+        document.querySelectorAll('input[name="pay"]').forEach(input => {
+            input.addEventListener('change', () => {
+                const isCard = input.value === 'card' && input.checked;
+                optCard.classList.toggle('active', document.querySelector('input[name="pay"][value="card"]').checked);
+                optSbp.classList.toggle('active', document.querySelector('input[name="pay"][value="sbp"]').checked);
+                document.getElementById('cardFields').classList.toggle('hidden', !document.querySelector('input[name="pay"][value="card"]').checked);
+                document.getElementById('sbpFields').classList.toggle('hidden', !document.querySelector('input[name="pay"][value="sbp"]').checked);
+            });
+        });
+
+        // Light input masks
+        const cardNumber = document.getElementById('cardNumber');
+        cardNumber.addEventListener('input', () => {
+            let v = cardNumber.value.replace(/\D/g, '').slice(0, 16);
+            cardNumber.value = v.replace(/(.{4})/g, '$1 ').trim();
+        });
+        const cardExp = document.getElementById('cardExp');
+        cardExp.addEventListener('input', () => {
+            let v = cardExp.value.replace(/\D/g, '').slice(0, 4);
+            if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+            cardExp.value = v;
+        });
+
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const street = document.getElementById('street').value.trim();
+            const entrance = document.getElementById('entrance').value.trim();
+            const floor = document.getElementById('floor').value.trim();
+            const apartment = document.getElementById('apartment').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const name = document.getElementById('name').value.trim();
+            if (!street || !entrance || !floor || !apartment || !phone || !name) {
+                alert('Заполните адрес и контактные данные');
+                return;
+            }
+            if (getSubtotal() < MIN_ORDER) {
+                alert('Минимальная сумма заказа — 500 ₽');
+                return;
+            }
+
+            const pay = document.querySelector('input[name="pay"]:checked').value;
+            if (pay === 'card') {
+                const num = cardNumber.value.replace(/\s/g, '');
+                if (num.length < 16 || cardExp.value.length < 5 || document.getElementById('cardCvc').value.length < 3) {
+                    alert('Проверьте данные карты');
+                    return;
+                }
+            } else {
+                if (!document.getElementById('sbpPhone').value.trim()) {
+                    alert('Укажите телефон для СБП');
+                    return;
+                }
+            }
+
+            const items = PRODUCTS.filter(p => cart[p.id] > 0)
+                .map(p => `${p.name} × ${cart[p.id]}`)
+                .join(', ');
+            const total = document.getElementById('totalPrice').textContent;
+            const orderId = 'AVR-' + Date.now().toString().slice(-8);
+
+            // Demo only: do not send card data anywhere
+            document.getElementById('formWrap').classList.add('hidden');
+            document.getElementById('success').classList.add('open');
+            document.getElementById('successText').textContent =
+                `${name}, заказ ${orderId} принят. ${items}. Адрес: ${street}, подъезд ${entrance}, этаж ${floor}, кв. ${apartment}. Телефон: ${phone}. К оплате: ${total}. Способ: ${pay === 'card' ? 'карта' : 'СБП'}. Мы свяжемся с вами для подтверждения.`;
+
+            // Clear sensitive fields from memory/UI
+            cardNumber.value = '';
+            cardExp.value = '';
+            document.getElementById('cardCvc').value = '';
+        });
+
+        renderCart();
+    </script>
+</body>
+</html>
