@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — Кофейня «Аврора»</title>
+    <meta name="description" content="Корзина заказа в кофейне «Аврора»: количество, сумма и переход к оформлению.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#cart-main">Перейти к содержимому</a>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">☕</div>
+                <div class="logo-text">
+                    <strong>Аврора</strong>
+                    <span>КОФЕЙНЯ</span>
+                </div>
+            </a>
+            <nav id="mainNav" aria-label="Основное меню">
+                <a href="index.html#home">Главная</a>
+                <a href="index.html#coffee">Меню</a>
+                <a href="index.html#addresses">Адреса</a>
+                <a href="index.html#delivery">Доставка</a>
+                <a href="index.html#careers">Работа в Авроре</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a class="cart-link active" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="cart-main" class="order-page">
+        <div class="section-head">
+            <p class="eyebrow">Заказ</p>
+            <h2>Корзина</h2>
+            <p class="section-subtitle">Проверьте состав заказа перед оформлением</p>
+        </div>
+
+        <div class="order-box" id="cartEmpty" hidden>
+            <p>Корзина пока пустая. Выберите напитки и десерты в меню.</p>
+            <a href="index.html#coffee" class="btn">Перейти в меню</a>
+        </div>
+
+        <div class="order-box" id="cartFilled" hidden>
+            <ul class="cart-list" id="cartList"></ul>
+            <div class="cart-summary">
+                <p>Итого: <strong id="cartTotal">0 ₽</strong></p>
+                <p class="cart-note" id="cartMinNote"></p>
+                <a href="checkout.html" class="btn" id="checkoutLink">Оформить заказ</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">☕ Аврора</div>
+        <p>Кофейня с душой с 2019 года</p>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="index.html#coffee">Меню</a>
+            <a href="index.html#addresses">Адреса</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <p><a href="tel:+74951234567">+7 (495) 123-45-67</a> · <a href="mailto:hello@aurora-coffee.ru">hello@aurora-coffee.ru</a></p>
+        <p class="footer-copy">© 2026 Кофейня «Аврора». Все права защищены.</p>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        function setMenuOpen(open) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        }
+        function toggleMenu() {
+            setMenuOpen(!document.getElementById('mainNav').classList.contains('open'));
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') setMenuOpen(false);
+        });
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        function renderCart() {
+            const items = AuroraCart.detailed();
+            const empty = document.getElementById('cartEmpty');
+            const filled = document.getElementById('cartFilled');
+            const list = document.getElementById('cartList');
+            const total = AuroraCart.total();
+            empty.hidden = items.length > 0;
+            filled.hidden = items.length === 0;
+            list.innerHTML = items.map(item => `
+                <li class="cart-row">
+                    <div>
+                        <strong>${item.title}</strong>
+                        <p>${AuroraCart.formatPrice(item.price)} × ${item.qty}</p>
+                    </div>
+                    <div class="qty-controls">
+                        <button type="button" data-qty="${item.id}" data-delta="-1" aria-label="Уменьшить количество ${item.title}">−</button>
+                        <span>${item.qty}</span>
+                        <button type="button" data-qty="${item.id}" data-delta="1" aria-label="Увеличить количество ${item.title}">+</button>
+                    </div>
+                    <strong>${AuroraCart.formatPrice(item.sum)}</strong>
+                    <button type="button" class="text-btn" data-remove="${item.id}">Удалить</button>
+                </li>
+            `).join('');
+            document.getElementById('cartTotal').textContent = AuroraCart.formatPrice(total);
+            const note = document.getElementById('cartMinNote');
+            const checkout = document.getElementById('checkoutLink');
+            if (total < AuroraCart.MIN_DELIVERY) {
+                note.textContent = 'Для доставки минимальная сумма заказа — 500 ₽. Самовывоз доступен без минимума.';
+                checkout.classList.remove('is-disabled');
+            } else {
+                note.textContent = 'Сумма подходит и для доставки, и для самовывоза.';
+                checkout.classList.remove('is-disabled');
+            }
+        }
+
+        document.getElementById('cartList').addEventListener('click', event => {
+            const qtyBtn = event.target.closest('[data-qty]');
+            const removeBtn = event.target.closest('[data-remove]');
+            if (qtyBtn) {
+                const current = AuroraCart.read().find(item => item.id === qtyBtn.dataset.qty);
+                AuroraCart.setQty(qtyBtn.dataset.qty, (current ? current.qty : 0) + Number(qtyBtn.dataset.delta));
+            }
+            if (removeBtn) AuroraCart.remove(removeBtn.dataset.remove);
+        });
+        document.addEventListener('aurora-cart-change', renderCart);
+        renderCart();
+    </script>
+</body>
+</html>

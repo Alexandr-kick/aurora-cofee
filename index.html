@@ -4,12 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кофейня «Аврора»</title>
+    <meta name="description" content="Кофейня «Аврора» в Москве: свежая обжарка, меню напитков и десертов, три адреса, доставка и заказ онлайн.">
+    <meta property="og:title" content="Кофейня «Аврора»">
+    <meta property="og:description" content="Свежая обжарка, меню, адреса в Москве и доставка кофе.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="coffee-poster.jpg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#home">Перейти к содержимому</a>
 
     <!-- HEADER -->
     <header>
@@ -22,9 +29,7 @@
                 </div>
             </a>
 
-            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Открыть меню">☰</button>
-
-            <nav id="mainNav">
+            <nav id="mainNav" aria-label="Основное меню">
                 <a href="#home" class="active">Главная</a>
                 <a href="#coffee">Меню</a>
                 <a href="#addresses">Адреса</a>
@@ -32,6 +37,11 @@
                 <a href="#careers">Работа в Авроре</a>
                 <a href="contacts.html">Контакты</a>
             </nav>
+
+            <div class="header-actions">
+                <a class="cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button>
+            </div>
         </div>
     </header>
 
@@ -70,82 +80,100 @@
         <div class="section-head">
             <p class="eyebrow">Напитки</p>
             <h2>Меню</h2>
-            <p class="section-subtitle">Нажмите на позицию — покажем состав</p>
+            <p class="section-subtitle">Нажмите на позицию — покажем состав. Кнопка «В заказ» добавляет напиток в корзину.</p>
         </div>
 
         <div class="coffee-grid">
-            <button type="button" class="coffee-card" data-item="espresso">
-                <img class="bg" onerror="this.dataset.failed='1'" src="drink-espresso.jpg" alt="">
+            <article class="coffee-card" data-item="espresso">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="drink-espresso.jpg" alt="Эспрессо">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Эспрессо</h3>
                     <p>Насыщенный и крепкий. Двойная порция по запросу.</p>
                     <div class="coffee-meta">
                         <span class="price">180 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="espresso">Состав</button>
+                            <button type="button" class="add-btn" data-add="espresso">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
-            <button type="button" class="coffee-card" data-item="cappuccino">
-                <img class="bg" onerror="this.dataset.failed='1'" src="drink-cappuccino.jpg" alt="">
+            </article>
+            <article class="coffee-card" data-item="cappuccino">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="drink-cappuccino.jpg" alt="Капучино">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Капучино</h3>
                     <p>Нежная молочная пенка и яркий вкус эспрессо.</p>
                     <div class="coffee-meta">
                         <span class="price">280 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="cappuccino">Состав</button>
+                            <button type="button" class="add-btn" data-add="cappuccino">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
-            <button type="button" class="coffee-card" data-item="flatwhite">
-                <img class="bg" onerror="this.dataset.failed='1'" src="drink-flatwhite.jpg" alt="">
+            </article>
+            <article class="coffee-card" data-item="flatwhite">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="drink-flatwhite.jpg" alt="Флэт Уайт">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Флэт Уайт</h3>
                     <p>Больше кофе, меньше молока. Бархатистая текстура.</p>
                     <div class="coffee-meta">
                         <span class="price">300 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="flatwhite">Состав</button>
+                            <button type="button" class="add-btn" data-add="flatwhite">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
-            <button type="button" class="coffee-card" data-item="raf">
-                <img class="bg" onerror="this.dataset.failed='1'" src="drink-raf.jpg" alt="">
+            </article>
+            <article class="coffee-card" data-item="raf">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="drink-raf.jpg" alt="Раф с лавандой">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Раф с лавандой</h3>
                     <p>Фирменный раф с лавандой и ванилью.</p>
                     <div class="coffee-meta">
                         <span class="price">340 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="raf">Состав</button>
+                            <button type="button" class="add-btn" data-add="raf">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
-            <button type="button" class="coffee-card" data-item="americano">
-                <img class="bg" onerror="this.dataset.failed='1'" src="drink-americano.jpg" alt="">
+            </article>
+            <article class="coffee-card" data-item="americano">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="drink-americano.jpg" alt="Американо">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Американо</h3>
                     <p>Эспрессо и горячая вода. Чистый вкус.</p>
                     <div class="coffee-meta">
                         <span class="price">220 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="americano">Состав</button>
+                            <button type="button" class="add-btn" data-add="americano">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
-            <button type="button" class="coffee-card" data-item="iced">
-                <img class="bg" onerror="this.dataset.failed='1'" src="drink-iced.jpg" alt="">
+            </article>
+            <article class="coffee-card" data-item="iced">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="drink-iced.jpg" alt="Айс-латте">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Айс-латте</h3>
                     <p>Холодный латте на обычном или растительном молоке.</p>
                     <div class="coffee-meta">
                         <span class="price">320 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="iced">Состав</button>
+                            <button type="button" class="add-btn" data-add="iced">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
+            </article>
         </div>
 
         <div class="section-head desserts-head">
@@ -154,40 +182,47 @@
             <p class="section-subtitle">Свежая выпечка к кофе</p>
         </div>
         <div class="coffee-grid">
-            <button type="button" class="coffee-card" data-item="croissant">
-                <img class="bg" onerror="this.dataset.failed='1'" src="dessert-croissant.jpg" alt="">
+            <article class="coffee-card" data-item="croissant">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="dessert-croissant.jpg" alt="Круассан">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Круассан</h3>
                     <p>Слоёный, на сливочном масле. Печём утром.</p>
                     <div class="coffee-meta">
                         <span class="price">220 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="croissant">Состав</button>
+                            <button type="button" class="add-btn" data-add="croissant">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
-            <button type="button" class="coffee-card" data-item="cheesecake">
-                <img class="bg" onerror="this.dataset.failed='1'" src="dessert-cheesecake.jpg" alt="">
+            </article>
+            <article class="coffee-card" data-item="cheesecake">
+                <img class="bg" loading="lazy" decoding="async" onerror="this.dataset.failed='1'" src="dessert-cheesecake.jpg" alt="Чизкейк">
                 <span class="shade"></span>
                 <div class="coffee-content">
                     <h3>Чизкейк</h3>
                     <p>Нью-Йорк, с ягодным соусом.</p>
                     <div class="coffee-meta">
                         <span class="price">390 ₽</span>
-                        <span class="composition-hint">Состав</span>
+                        <div class="coffee-actions">
+                            <button type="button" class="composition-hint" data-open="cheesecake">Состав</button>
+                            <button type="button" class="add-btn" data-add="cheesecake">В заказ</button>
+                        </div>
                     </div>
                 </div>
-            </button>
+            </article>
         </div>
     </section>
 
     <div class="modal-overlay" id="itemModal" onclick="if(event.target===this)closeModal()">
-        <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <button type="button" class="modal-close" onclick="closeModal()" aria-label="Закрыть">×</button>
             <h3 id="modalTitle"></h3>
             <p class="meta" id="modalMeta"></p>
             <ul id="modalList"></ul>
             <p class="method" id="modalMethod"></p>
+            <button type="button" class="btn btn-block modal-add" id="modalAdd">В заказ</button>
         </div>
     </div>
 
@@ -200,32 +235,32 @@
         </div>
 
         <div class="address-grid">
-            <a href="https://www.google.com/maps/search/?api=1&query=ул.+Тверская,+15,+Москва" target="_blank" rel="noopener" class="address-card">
+            <article class="address-card">
                 <h3>📍 Центр</h3>
                 <p>ул. Тверская, 15</p>
                 <p>Москва, 125009</p>
                 <p class="hours">Пн–Вс: 08:00 – 22:00</p>
-                <p class="address-phone">+7 (495) 123-45-67</p>
-                <p class="address-map">Открыть в Google Картах →</p>
-            </a>
+                <p class="address-phone"><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                <p class="address-map"><a href="https://www.google.com/maps/search/?api=1&query=ул.+Тверская,+15,+Москва" target="_blank" rel="noopener">Открыть в Google Картах →</a></p>
+            </article>
 
-            <a href="https://www.google.com/maps/search/?api=1&query=Большой+Патриарший+переулок,+8,+Москва" target="_blank" rel="noopener" class="address-card">
+            <article class="address-card">
                 <h3>📍 Патриаршие</h3>
                 <p>Большой Патриарший пер., 8</p>
                 <p>Москва, 123001</p>
                 <p class="hours">Пн–Вс: 09:00 – 23:00</p>
-                <p class="address-phone">+7 (495) 234-56-78</p>
-                <p class="address-map">Открыть в Google Картах →</p>
-            </a>
+                <p class="address-phone"><a href="tel:+74952345678">+7 (495) 234-56-78</a></p>
+                <p class="address-map"><a href="https://www.google.com/maps/search/?api=1&query=Большой+Патриарший+переулок,+8,+Москва" target="_blank" rel="noopener">Открыть в Google Картах →</a></p>
+            </article>
 
-            <a href="https://www.google.com/maps/search/?api=1&query=Ленинградский+проспект,+75,+Москва" target="_blank" rel="noopener" class="address-card">
+            <article class="address-card">
                 <h3>📍 Сокол</h3>
                 <p>Ленинградский пр-т, 75</p>
                 <p>Москва, 125315</p>
                 <p class="hours">Пн–Вс: 08:00 – 21:00</p>
-                <p class="address-phone">+7 (495) 345-67-89</p>
-                <p class="address-map">Открыть в Google Картах →</p>
-            </a>
+                <p class="address-phone"><a href="tel:+74953456789">+7 (495) 345-67-89</a></p>
+                <p class="address-map"><a href="https://www.google.com/maps/search/?api=1&query=Ленинградский+проспект,+75,+Москва" target="_blank" rel="noopener">Открыть в Google Картах →</a></p>
+            </article>
         </div>
     </section>
 
@@ -268,7 +303,8 @@
             </div>
 
             <div class="delivery-cta">
-                <a href="tel:+74951234567" class="btn">Заказать по телефону</a>
+                <a href="#coffee" class="btn">Собрать заказ</a>
+                <a href="tel:+74951234567" class="btn btn-ghost">Заказать по телефону</a>
             </div>
         </div>
     </section>
@@ -340,11 +376,20 @@
     <footer>
         <div class="footer-brand">☕ Аврора</div>
         <p>Кофейня с душой с 2019 года</p>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="#coffee">Меню</a>
+            <a href="#addresses">Адреса</a>
+            <a href="#delivery">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <p><a href="tel:+74951234567">+7 (495) 123-45-67</a> · <a href="mailto:hello@aurora-coffee.ru">hello@aurora-coffee.ru</a></p>
         <p class="footer-copy">
             © 2026 Кофейня «Аврора». Все права защищены.
         </p>
     </footer>
 
+    <div class="cart-toast" id="cartToast" hidden role="status">Добавлено в корзину</div>
+    <script src="cart.js"></script>
     <script>
 
         const ITEMS = {
@@ -357,26 +402,83 @@
             croissant: { title: 'Круассан', meta: '90 г · 220 ₽', method: 'Слоение и выпечка до золотой корочки.', list: [['Пшеничная мука','50 г'],['Сливочное масло 82%','28 г'],['Молоко','20 мл'],['Сахар и соль','щепотка']] },
             cheesecake: { title: 'Чизкейк', meta: '140 г · 390 ₽', method: 'Запекаем на водяной бане, соус сверху.', list: [['Сливочный сыр','80 г'],['Сливки 33%','25 мл'],['Сахар','15 г'],['Песочная основа','25 г'],['Ягодный соус','20 г']] }
         };
+        let lastFocus = null;
+        let currentItem = null;
+        function showToast(text) {
+            const toast = document.getElementById('cartToast');
+            toast.textContent = text;
+            toast.hidden = false;
+            clearTimeout(showToast.timer);
+            showToast.timer = setTimeout(() => { toast.hidden = true; }, 1800);
+        }
+        function addToCart(id) {
+            AuroraCart.add(id);
+            showToast(AuroraCart.CATALOG[id].title + ' добавлен в корзину');
+        }
         function openItem(key) {
             const item = ITEMS[key];
             if (!item) return;
+            currentItem = key;
+            lastFocus = document.activeElement;
             document.getElementById('modalTitle').textContent = item.title;
             document.getElementById('modalMeta').textContent = item.meta;
             document.getElementById('modalMethod').textContent = item.method;
             document.getElementById('modalList').innerHTML = item.list.map(([a,b]) => '<li><span>'+a+'</span><span>'+b+'</span></li>').join('');
             document.getElementById('itemModal').classList.add('open');
+            document.querySelector('.modal-close').focus();
         }
         function closeModal() {
-            document.getElementById('itemModal').classList.remove('open');
+            const modal = document.getElementById('itemModal');
+            if (!modal.classList.contains('open')) return;
+            modal.classList.remove('open');
+            if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
         }
-        document.querySelectorAll('.coffee-card[data-item]').forEach(btn => {
-            btn.addEventListener('click', () => openItem(btn.dataset.item));
+        document.querySelectorAll('.coffee-card[data-item]').forEach(card => {
+            card.addEventListener('click', event => {
+                if (event.target.closest('[data-add]')) return;
+                openItem(card.dataset.item);
+            });
         });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        document.querySelectorAll('[data-add]').forEach(btn => {
+            btn.addEventListener('click', event => {
+                event.stopPropagation();
+                addToCart(btn.dataset.add);
+            });
+        });
+        document.getElementById('modalAdd').addEventListener('click', () => {
+            if (currentItem) addToCart(currentItem);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeMenu();
+            }
+            if (e.key !== 'Tab' || !document.getElementById('itemModal').classList.contains('open')) return;
+            const focusable = document.querySelectorAll('#itemModal button, #itemModal [href], #itemModal input, #itemModal textarea');
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
 
-        // Mobile menu toggle
+        function setMenuOpen(open) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        }
+        function closeMenu() {
+            setMenuOpen(false);
+        }
         function toggleMenu() {
-            document.getElementById('mainNav').classList.toggle('open');
+            setMenuOpen(!document.getElementById('mainNav').classList.contains('open'));
         }
 
         // Smooth scroll + active link
@@ -384,7 +486,7 @@
         links.forEach(link => {
             link.addEventListener('click', function(e) {
                 // Close mobile menu
-                document.getElementById('mainNav').classList.remove('open');
+                closeMenu();
 
                 // Update active class
                 links.forEach(l => l.classList.remove('active'));

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "AVR-D54A0003",
+    "status": "paid",
+    "name": "Иван",
+    "phone": "+7 495 111-22-33",
+    "fulfillment": "delivery",
+    "address": "ул. Тверская, 10",
+    "pickup": "",
+    "pickupLabel": "",
+    "comment": "без сахара",
+    "items": [
+      {
+        "id": "cappuccino",
+        "title": "Капучино",
+        "price": 280,
+        "qty": 2,
+        "sum": 560
+      }
+    ],
+    "total": 560,
+    "createdAt": "2026-12-23T07:15:46.665619+00:00",
+    "paidAt": "2026-12-23T07:15:46.670485+00:00"
+  },
+  {
+    "id": "AVR-0D72324D",
+    "status": "paid",
+    "name": "Мария",
+    "phone": "+7 495 123-45-67",
+    "fulfillment": "delivery",
+    "address": "ул. Тверская, 15, кв. 8",
+    "pickup": "",
+    "pickupLabel": "",
+    "comment": "Без сахара",
+    "items": [
+      {
+        "id": "espresso",
+        "title": "Эспрессо",
+        "price": 180,
+        "qty": 3,
+        "sum": 540
+      }
+    ],
+    "total": 540,
+    "createdAt": "2026-12-23T07:16:37.733486+00:00",
+    "paidAt": "2026-12-23T07:16:45.272519+00:00"
+  },
+  {
+    "id": "AVR-203685D8",
+    "status": "paid",
+    "name": "Александр",
+    "phone": "89297985425",
+    "fulfillment": "delivery",
+    "address": "игошина 4",
+    "pickup": "",
+    "pickupLabel": "",
+    "comment": "вапвп",
+    "items": [
+      {
+        "id": "espresso",
+        "title": "Эспрессо",
+        "price": 180,
+        "qty": 1,
+        "sum": 180
+      },
+      {
+        "id": "cappuccino",
+        "title": "Капучино",
+        "price": 280,
+        "qty": 1,
+        "sum": 280
+      },
+      {
+        "id": "iced",
+        "title": "Айс-латте",
+        "price": 320,
+        "qty": 1,
+        "sum": 320
+      },
+      {
+        "id": "americano",
+        "title": "Американо",
+        "price": 220,
+        "qty": 1,
+        "sum": 220
+      }
+    ],
+    "total": 1000,
+    "createdAt": "2026-12-23T07:25:03.738014+00:00",
+    "paidAt": "2026-12-23T07:25:43.341932+00:00"
+  }
+]

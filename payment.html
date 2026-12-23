@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата заказа — Кофейня «Аврора»</title>
+    <meta name="description" content="Демонстрационная оплата заказа в кофейне «Аврора». Деньги не списываются.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#pay-main">Перейти к содержимому</a>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">☕</div>
+                <div class="logo-text">
+                    <strong>Аврора</strong>
+                    <span>КОФЕЙНЯ</span>
+                </div>
+            </a>
+            <nav id="mainNav" aria-label="Основное меню">
+                <a href="index.html#home">Главная</a>
+                <a href="index.html#coffee">Меню</a>
+                <a href="index.html#addresses">Адреса</a>
+                <a href="index.html#delivery">Доставка</a>
+                <a href="index.html#careers">Работа в Авроре</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a class="cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="pay-main" class="order-page">
+        <div class="section-head">
+            <p class="eyebrow">Демо-оплата</p>
+            <h2>Оплата заказа</h2>
+            <p class="section-subtitle">Это учебная страница. Деньги не списываются, данные карты никуда не отправляются кроме локального сервера.</p>
+        </div>
+
+        <div class="order-layout">
+            <form class="form-box" id="payForm" novalidate>
+                <p class="pay-hint">
+                    Успешная карта: <strong>4242 4242 4242 4242</strong><br>
+                    Карта для отказа: <strong>4000 0000 0000 0002</strong><br>
+                    Срок — любой будущий месяц, CVC — любые 3 цифры.
+                </p>
+                <div class="form-group">
+                    <label for="cardNumber">Номер карты</label>
+                    <input type="text" id="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="ACCT-000003">
+                    <p class="field-error" id="cardNumberError" hidden></p>
+                </div>
+                <div class="pay-row">
+                    <div class="form-group">
+                        <label for="cardExpiry">Срок</label>
+                        <input type="text" id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ/ГГ">
+                        <p class="field-error" id="cardExpiryError" hidden></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardCvc">CVC</label>
+                        <input type="text" id="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123">
+                        <p class="field-error" id="cardCvcError" hidden></p>
+                    </div>
+                </div>
+                <p class="form-status" id="payStatus" hidden role="status"></p>
+                <button type="submit" class="btn btn-block" id="payButton">Оплатить</button>
+            </form>
+
+            <aside class="order-box" id="paySummary">
+                <h3>Заказ</h3>
+                <p id="payOrderId"></p>
+                <ul class="checkout-items" id="payItems"></ul>
+                <p class="checkout-total">К оплате: <strong id="payTotal">0 ₽</strong></p>
+            </aside>
+        </div>
+
+        <div class="order-box pay-success" id="paySuccess" hidden>
+            <p class="eyebrow">Готово</p>
+            <h3>Заказ оплачен</h3>
+            <p id="paySuccessText"></p>
+            <a href="index.html" class="btn">На главную</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">☕ Аврора</div>
+        <p>Кофейня с душой с 2019 года</p>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="index.html#coffee">Меню</a>
+            <a href="index.html#addresses">Адреса</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <p><a href="tel:+74951234567">+7 (495) 123-45-67</a> · <a href="mailto:hello@aurora-coffee.ru">hello@aurora-coffee.ru</a></p>
+        <p class="footer-copy">© 2026 Кофейня «Аврора». Все права защищены.</p>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        function setMenuOpen(open) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        }
+        function toggleMenu() {
+            setMenuOpen(!document.getElementById('mainNav').classList.contains('open'));
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') setMenuOpen(false);
+        });
+
+        const params = new URLSearchParams(location.search);
+        const orderId = params.get('id') || sessionStorage.getItem('aurora_pending_order');
+
+        function setFieldError(id, message) {
+            const field = document.getElementById(id);
+            const error = document.getElementById(id + 'Error');
+            field.classList.toggle('invalid', Boolean(message));
+            error.hidden = !message;
+            error.textContent = message || '';
+        }
+
+        function digits(value) {
+            return value.replace(/\D/g, '');
+        }
+
+        function showPaid(order) {
+            document.querySelector('.order-layout').hidden = true;
+            document.getElementById('paySuccess').hidden = false;
+            document.getElementById('paySuccessText').textContent =
+                'Заказ ' + order.id + ' на сумму ' + AuroraCart.formatPrice(order.total) + ' принят. Мы уже готовим его.';
+            AuroraCart.clear();
+            sessionStorage.removeItem('aurora_pending_order');
+        }
+
+        async function loadOrder() {
+            const status = document.getElementById('payStatus');
+            if (!orderId) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Заказ не найден. Вернитесь к оформлению.';
+                document.getElementById('payButton').disabled = true;
+                return;
+            }
+            const response = await fetch('/api/orders/' + encodeURIComponent(orderId));
+            const order = await response.json();
+            if (!response.ok) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = order.error || 'Не удалось загрузить заказ.';
+                document.getElementById('payButton').disabled = true;
+                return;
+            }
+            document.getElementById('payOrderId').textContent = 'Номер: ' + order.id;
+            document.getElementById('payItems').innerHTML = order.items.map(item =>
+                `<li><span>${item.title} × ${item.qty}</span><span>${AuroraCart.formatPrice(item.sum)}</span></li>`
+            ).join('');
+            document.getElementById('payTotal').textContent = AuroraCart.formatPrice(order.total);
+            document.getElementById('payButton').textContent = 'Оплатить ' + AuroraCart.formatPrice(order.total);
+            if (order.status === 'paid') showPaid(order);
+        }
+
+        document.getElementById('cardNumber').addEventListener('input', event => {
+            const value = digits(event.target.value).slice(0, 16);
+            event.target.value = value.replace(/(\d{4})(?=\d)/g, '$1 ').trim();
+        });
+        document.getElementById('cardExpiry').addEventListener('input', event => {
+            const value = digits(event.target.value).slice(0, 4);
+            event.target.value = value.length > 2 ? value.slice(0, 2) + '/' + value.slice(2) : value;
+        });
+
+        document.getElementById('payForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            const status = document.getElementById('payStatus');
+            const number = digits(document.getElementById('cardNumber').value);
+            const expiry = document.getElementById('cardExpiry').value.trim();
+            const cvc = digits(document.getElementById('cardCvc').value);
+            const expiryOk = /^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry);
+            setFieldError('cardNumber', number.length === 16 ? '' : 'Введите 16 цифр номера карты.');
+            setFieldError('cardExpiry', expiryOk ? '' : 'Укажите срок в формате ММ/ГГ.');
+            setFieldError('cardCvc', cvc.length === 3 ? '' : 'Введите 3 цифры CVC.');
+            if (number.length !== 16 || !expiryOk || cvc.length !== 3) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Проверьте данные карты.';
+                return;
+            }
+            try {
+                const response = await fetch('/api/pay', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderId, cardNumber: number, expiry, cvc })
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    status.hidden = false;
+                    status.className = 'form-status err';
+                    status.textContent = data.error || 'Оплата не прошла. Можно попробовать другую карту.';
+                    return;
+                }
+                showPaid(data);
+            } catch (err) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Не удалось связаться с сервером оплаты.';
+            }
+        });
+
+        loadOrder();
+    </script>
+</body>
+</html>

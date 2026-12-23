@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа — Кофейня «Аврора»</title>
+    <meta name="description" content="Оформление заказа в кофейне «Аврора»: контакты, доставка или самовывоз.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#checkout-main">Перейти к содержимому</a>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">☕</div>
+                <div class="logo-text">
+                    <strong>Аврора</strong>
+                    <span>КОФЕЙНЯ</span>
+                </div>
+            </a>
+            <nav id="mainNav" aria-label="Основное меню">
+                <a href="index.html#home">Главная</a>
+                <a href="index.html#coffee">Меню</a>
+                <a href="index.html#addresses">Адреса</a>
+                <a href="index.html#delivery">Доставка</a>
+                <a href="index.html#careers">Работа в Авроре</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a class="cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="checkout-main" class="order-page">
+        <div class="section-head">
+            <p class="eyebrow">Заказ</p>
+            <h2>Оформление</h2>
+            <p class="section-subtitle">Укажите контакты и способ получения</p>
+        </div>
+
+        <div class="order-layout">
+            <form class="form-box" id="checkoutForm" novalidate>
+                <div class="form-group">
+                    <label for="customerName">Имя</label>
+                    <input type="text" id="customerName" name="name" autocomplete="name" required>
+                    <p class="field-error" id="customerNameError" hidden></p>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Телефон</label>
+                    <input type="tel" id="customerPhone" name="phone" autocomplete="tel" required placeholder="+7">
+                    <p class="field-error" id="customerPhoneError" hidden></p>
+                </div>
+                <fieldset class="form-group choice-group">
+                    <legend>Способ получения</legend>
+                    <label class="choice"><input type="radio" name="fulfillment" value="delivery" checked> Доставка</label>
+                    <label class="choice"><input type="radio" name="fulfillment" value="pickup"> Самовывоз</label>
+                </fieldset>
+                <div class="form-group" id="addressGroup">
+                    <label for="address">Адрес доставки</label>
+                    <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира">
+                    <p class="field-error" id="addressError" hidden></p>
+                </div>
+                <div class="form-group" id="pickupGroup" hidden>
+                    <label for="pickup">Точка самовывоза</label>
+                    <select id="pickup" name="pickup">
+                        <option value="center">Центр — ул. Тверская, 15</option>
+                        <option value="patriki">Патриаршие — Большой Патриарший пер., 8</option>
+                        <option value="sokol">Сокол — Ленинградский пр-т, 75</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="comment">Комментарий</label>
+                    <textarea id="comment" name="comment" placeholder="Пожелания к заказу, домофон, время"></textarea>
+                </div>
+                <p class="form-status" id="checkoutStatus" hidden role="status"></p>
+                <button type="submit" class="btn btn-block">Перейти к оплате</button>
+            </form>
+
+            <aside class="order-box">
+                <h3>Ваш заказ</h3>
+                <ul class="checkout-items" id="checkoutItems"></ul>
+                <p class="checkout-total">Итого: <strong id="checkoutTotal">0 ₽</strong></p>
+                <p class="cart-note" id="checkoutNote"></p>
+            </aside>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">☕ Аврора</div>
+        <p>Кофейня с душой с 2019 года</p>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="index.html#coffee">Меню</a>
+            <a href="index.html#addresses">Адреса</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <p><a href="tel:+74951234567">+7 (495) 123-45-67</a> · <a href="mailto:hello@aurora-coffee.ru">hello@aurora-coffee.ru</a></p>
+        <p class="footer-copy">© 2026 Кофейня «Аврора». Все права защищены.</p>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        function setMenuOpen(open) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        }
+        function toggleMenu() {
+            setMenuOpen(!document.getElementById('mainNav').classList.contains('open'));
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') setMenuOpen(false);
+        });
+
+        function setFieldError(id, message) {
+            const field = document.getElementById(id);
+            const error = document.getElementById(id + 'Error');
+            if (!field || !error) return;
+            field.classList.toggle('invalid', Boolean(message));
+            error.hidden = !message;
+            error.textContent = message || '';
+        }
+
+        function fulfillment() {
+            return document.querySelector('input[name="fulfillment"]:checked').value;
+        }
+
+        function syncFulfillment() {
+            const delivery = fulfillment() === 'delivery';
+            document.getElementById('addressGroup').hidden = !delivery;
+            document.getElementById('pickupGroup').hidden = delivery;
+        }
+
+        function renderSummary() {
+            const items = AuroraCart.detailed();
+            document.getElementById('checkoutItems').innerHTML = items.map(item =>
+                `<li><span>${item.title} × ${item.qty}</span><span>${AuroraCart.formatPrice(item.sum)}</span></li>`
+            ).join('') || '<li>Корзина пустая</li>';
+            document.getElementById('checkoutTotal').textContent = AuroraCart.formatPrice(AuroraCart.total());
+            const note = document.getElementById('checkoutNote');
+            if (!items.length) note.textContent = 'Сначала добавьте позиции в корзину.';
+            else if (fulfillment() === 'delivery' && AuroraCart.total() < AuroraCart.MIN_DELIVERY) {
+                note.textContent = 'Для доставки нужно набрать минимум 500 ₽ или выбрать самовывоз.';
+            } else {
+                note.textContent = 'После оформления откроется демонстрационная страница оплаты.';
+            }
+        }
+
+        document.querySelectorAll('input[name="fulfillment"]').forEach(input => {
+            input.addEventListener('change', () => {
+                syncFulfillment();
+                renderSummary();
+            });
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            const status = document.getElementById('checkoutStatus');
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const pickup = document.getElementById('pickup').value;
+            const comment = document.getElementById('comment').value.trim();
+            const mode = fulfillment();
+            const phoneOk = /^[\d\s+\-()]{10,}$/.test(phone);
+
+            setFieldError('customerName', name.length < 2 ? 'Укажите имя.' : '');
+            setFieldError('customerPhone', phoneOk ? '' : 'Укажите телефон.');
+            setFieldError('address', mode === 'delivery' && address.length < 6 ? 'Укажите адрес доставки.' : '');
+
+            if (!AuroraCart.count()) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Корзина пустая. Добавьте позиции из меню.';
+                return;
+            }
+            if (mode === 'delivery' && AuroraCart.total() < AuroraCart.MIN_DELIVERY) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Для доставки минимальная сумма заказа — 500 ₽.';
+                return;
+            }
+            if (name.length < 2 || !phoneOk || (mode === 'delivery' && address.length < 6)) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Проверьте поля формы и попробуйте ещё раз.';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name, phone, fulfillment: mode, address, pickup, comment,
+                        items: AuroraCart.read()
+                    })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Не удалось создать заказ');
+                sessionStorage.setItem('aurora_pending_order', data.id);
+                location.href = 'payment.html?id=' + encodeURIComponent(data.id);
+            } catch (err) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = err.message || 'Не удалось оформить заказ. Попробуйте ещё раз.';
+            }
+        });
+
+        syncFulfillment();
+        renderSummary();
+        if (!AuroraCart.count()) {
+            document.getElementById('checkoutStatus').hidden = false;
+            document.getElementById('checkoutStatus').className = 'form-status err';
+            document.getElementById('checkoutStatus').textContent = 'Корзина пустая. Вернитесь в меню и добавьте позиции.';
+        }
+    </script>
+</body>
+</html>

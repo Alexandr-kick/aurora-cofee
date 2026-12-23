@@ -4,12 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Контакты — Кофейня «Аврора»</title>
+    <meta name="description" content="Контакты кофейни «Аврора»: телефон, почта и форма обратной связи.">
+    <meta property="og:title" content="Контакты — Кофейня «Аврора»">
+    <meta property="og:description" content="Свяжитесь с кофейней «Аврора»: телефон, email и форма обратной связи.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="coffee-poster.jpg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="contacts-page">
+    <a class="skip-link" href="#contact-main">Перейти к содержимому</a>
 
     <!-- HEADER -->
     <header>
@@ -22,9 +29,7 @@
                 </div>
             </a>
 
-            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Открыть меню">☰</button>
-
-            <nav id="mainNav">
+            <nav id="mainNav" aria-label="Основное меню">
                 <a href="index.html#home">Главная</a>
                 <a href="index.html#coffee">Меню</a>
                 <a href="index.html#addresses">Адреса</a>
@@ -32,13 +37,18 @@
                 <a href="index.html#careers">Работа в Авроре</a>
                 <a href="contacts.html" class="active">Контакты</a>
             </nav>
+
+            <div class="header-actions">
+                <a class="cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button>
+            </div>
         </div>
     </header>
 
     <!-- HERO -->
     <div class="page-hero">
         <img class="hero-poster" src="coffee-poster.jpg" alt="" onerror="this.dataset.failed='1'">
-        <video autoplay muted loop playsinline poster="coffee-poster.jpg" aria-hidden="true"
+        <video muted loop playsinline preload="none" poster="coffee-poster.jpg" aria-hidden="true" data-hero-video
             onerror="this.dataset.failed='1'"
             onloadeddata="this.previousElementSibling.style.display='none'">
             <source src="coffee-hero.mp4" type="video/mp4">
@@ -51,7 +61,7 @@
     </div>
 
     <!-- CONTACTS -->
-    <section>
+    <section id="contact-main">
         <div class="contacts-grid">
             <div class="contact-card">
                 <div class="icon">📞</div>
@@ -70,9 +80,8 @@
             <div class="contact-card">
                 <div class="icon">📱</div>
                 <h3>Соцсети</h3>
-                <a class="social-link" href="#">Instagram</a>
-                <a class="social-link" href="#">Telegram</a>
-                <p>@aurora_coffee</p>
+                <p class="social-link">Instagram: @aurora_coffee</p>
+                <p class="social-link">Telegram: @aurora_coffee</p>
             </div>
         </div>
 
@@ -82,22 +91,26 @@
             <h2>Напишите нам</h2>
             <p>Есть вопрос или предложение? Заполните форму — мы свяжемся с вами</p>
 
-            <form onsubmit="event.preventDefault(); alert('Спасибо! Ваше сообщение отправлено. Мы скоро ответим.'); this.reset();">
+            <form id="contactForm" novalidate>
                 <div class="form-group">
                     <label for="name">Ваше имя</label>
-                    <input type="text" id="name" name="name" required placeholder="Как к вам обращаться?">
+                    <input type="text" id="name" name="name" required placeholder="Как к вам обращаться?" autocomplete="name" aria-describedby="nameError">
+                    <p class="field-error" id="nameError" hidden></p>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email или телефон</label>
-                    <input type="text" id="email" name="email" required placeholder="Как с вами связаться?">
+                    <input type="text" id="email" name="email" required placeholder="Как с вами связаться?" autocomplete="email" aria-describedby="emailError">
+                    <p class="field-error" id="emailError" hidden></p>
                 </div>
 
                 <div class="form-group">
                     <label for="message">Сообщение</label>
-                    <textarea id="message" name="message" required placeholder="Напишите ваш вопрос или пожелание..."></textarea>
+                    <textarea id="message" name="message" required placeholder="Напишите ваш вопрос или пожелание..." aria-describedby="messageError"></textarea>
+                    <p class="field-error" id="messageError" hidden></p>
                 </div>
 
+                <p class="form-status" id="formStatus" hidden role="status"></p>
                 <button type="submit" class="btn btn-block">Отправить сообщение</button>
             </form>
         </div>
@@ -107,14 +120,100 @@
     <footer>
         <div class="footer-brand">☕ Аврора</div>
         <p>Кофейня с душой с 2019 года</p>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="index.html#coffee">Меню</a>
+            <a href="index.html#addresses">Адреса</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <p><a href="tel:+74951234567">+7 (495) 123-45-67</a> · <a href="mailto:hello@aurora-coffee.ru">hello@aurora-coffee.ru</a></p>
         <p class="footer-copy">
             © 2026 Кофейня «Аврора». Все права защищены.
         </p>
     </footer>
 
+    <script src="cart.js"></script>
     <script>
+        function setMenuOpen(open) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        }
         function toggleMenu() {
-            document.getElementById('mainNav').classList.toggle('open');
+            setMenuOpen(!document.getElementById('mainNav').classList.contains('open'));
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') setMenuOpen(false);
+        });
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+        const contactForm = document.getElementById('contactForm');
+        function setFieldError(id, message) {
+            const field = document.getElementById(id);
+            const error = document.getElementById(id + 'Error');
+            field.classList.toggle('invalid', Boolean(message));
+            field.setAttribute('aria-invalid', message ? 'true' : 'false');
+            error.hidden = !message;
+            error.textContent = message || '';
+        }
+        function isEmailOrPhone(value) {
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+            const phoneOk = /^[\d\s+\-()]{10,}$/.test(value);
+            return emailOk || phoneOk;
+        }
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const status = document.getElementById('formStatus');
+            setFieldError('name', name.length < 2 ? 'Укажите имя, минимум 2 символа.' : '');
+            setFieldError('email', isEmailOrPhone(email) ? '' : 'Укажите email или телефон.');
+            setFieldError('message', message.length < 8 ? 'Сообщение должно быть не короче 8 символов.' : '');
+            if (name.length < 2 || !isEmailOrPhone(email) || message.length < 8) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Проверьте поля формы и попробуйте ещё раз.';
+                return;
+            }
+            try {
+                const response = await fetch('/api/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, contact: email, message })
+                });
+                if (!response.ok) throw new Error('bad status');
+                contactForm.reset();
+                status.hidden = false;
+                status.className = 'form-status ok';
+                status.textContent = 'Спасибо! Ваше сообщение отправлено. Мы скоро ответим.';
+            } catch (err) {
+                status.hidden = false;
+                status.className = 'form-status err';
+                status.textContent = 'Не удалось отправить сообщение. Попробуйте позже или позвоните нам.';
+            }
+        });
+
+        const heroVideo = document.querySelector('[data-hero-video]');
+        if (heroVideo) {
+            const startVideo = () => {
+                heroVideo.preload = 'auto';
+                heroVideo.play().catch(() => {});
+            };
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    if (entries.some(entry => entry.isIntersecting)) {
+                        startVideo();
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.2 });
+                observer.observe(heroVideo);
+            } else {
+                startVideo();
+            }
         }
     </script>
 </body>
